@@ -3,7 +3,7 @@ import {defineConfig} from 'vite';
 
 // Códigos públicos de cada servicio. Vacío = no se añade nada a la web.
 const GOOGLE_SEARCH_CONSOLE = ''; // contenido de la etiqueta google-site-verification
-const CLOUDFLARE_ANALYTICS = ''; // token público de Cloudflare Web Analytics (sin cookies)
+const CLOUDFLARE_ANALYTICS = '23ed681bd56949e6863947d700f28ac2'; // token público de Cloudflare Web Analytics (sin cookies)
 
 // En GitHub Actions, SITIO es la dirección pública; hace falta completa para Google y las redes.
 const sitio = (process.env.SITIO || 'http://localhost:4173').replace(/\/*$/, '/');
@@ -22,7 +22,7 @@ export default defineConfig({
         CLOUDFLARE_ANALYTICS && process.env.SITIO && {
           tag: 'script', injectTo: 'body',
           attrs: {
-            defer: true, src: 'https://static.cloudflareinsights.com/beacon.min.js',
+            type: 'module', src: 'https://static.cloudflareinsights.com/beacon.min.js',
             'data-cf-beacon': JSON.stringify({token: CLOUDFLARE_ANALYTICS}),
           },
         },
