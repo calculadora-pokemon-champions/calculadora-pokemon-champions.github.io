@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora de daño para Pokémon Champions</title>
+  <meta name="description" content="Calcula en español cuánto daño hace cada movimiento en Pokémon Champions: porcentaje mínimo y máximo de PS, probabilidad de KO, megaevoluciones, clima, campo y combates dobles.">
+  <link rel="canonical" href="__SITIO__">
+  <meta name="theme-color" content="#eceff3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10151c" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:url" content="__SITIO__">
+  <meta property="og:title" content="Calculadora de daño para Pokémon Champions">
+  <meta property="og:description" content="Elige atacante, defensor y movimiento: % de PS que quita y probabilidad de KO, al momento y en español.">
+  <meta property="og:image" content="__SITIO__compartir.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Calculadora de daño para Pokémon Champions: 68,3 % - 81,1 %, KO en 2 golpes garantizado">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/icono.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora de daño para Pokémon Champions","url":"__SITIO__","inLanguage":"es","applicationCategory":"GameApplication","operatingSystem":"Cualquiera","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
+  </script>
+  <script>
+    try { const t = localStorage.getItem('tema'); if (t) document.documentElement.dataset.tema = t; } catch {}
+  </script>
+  <link rel="stylesheet" href="/src/estilos.css">
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#atacante">Saltar al atacante</a>
+  <header class="cabecera">
+    <h1>Calculadora de daño <span>para Pokémon Champions</span></h1>
+    <div class="acciones">
+      <button type="button" id="copiar" class="boton fuerte">Copiar enlace</button>
+      <button type="button" id="reiniciar" class="boton">Reiniciar</button>
+      <button type="button" id="tema" class="boton icono" aria-label="Cambiar entre modo claro y oscuro">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="app">
+    <section class="resultado" id="resultado" data-tipo="Ground" aria-label="Resultado">
+      <p class="r-titulo" id="r-titulo">Garchomp usa Terremoto contra Incineroar</p>
+      <p class="r-pct" id="r-pct">68,3 % - 81,1 %</p>
+      <p class="r-ko" id="r-ko">KO en 2 golpes garantizado</p>
+      <div class="barra" id="barra" role="img" aria-label="Barra de vida"><i class="quedan"></i><i class="dudosos"></i></div>
+      <p class="r-ps"><span id="r-dano">138-164 de 202 PS</span><span id="r-quedan">Le quedan 38-64 PS</span></p>
+      <p class="r-aviso" id="r-aviso" hidden></p>
+    </section>
+    <section class="tarjeta movimientos" id="movimientos" aria-labelledby="t-mov"></section>
+    <section class="tarjeta lado" id="atacante" tabindex="-1" aria-labelledby="t-a"></section>
+    <div class="cambio"><button type="button" id="intercambiar" class="boton">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4v14m0 0-4-4m4 4 4-4M17 20V6m0 0-4 4m4-4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Intercambiar atacante y defensor</button></div>
+    <section class="tarjeta lado" id="defensor" aria-labelledby="t-d"></section>
+    <section class="tarjeta campo" id="campo" aria-labelledby="t-campo"></section>
+  </main>
+  <noscript><p class="aviso-js">Esta calculadora necesita JavaScript para funcionar.</p></noscript>
+
+  <button type="button" class="resumen" id="resumen" hidden>
+    <span id="s-mov"></span><strong id="s-pct"></strong><span id="s-ko"></span>
+  </button>
+  <div class="mensaje" id="mensaje" role="status" hidden></div>
+  <p class="oculto" id="anuncio" aria-live="polite"></p>
+
+  <footer class="pie">
+    <p>Web de fans no oficial, sin relación con Nintendo, Game Freak ni The Pokémon Company.</p>
+    <p>Cálculo: <a href="https://github.com/smogon/damage-calc">motor de Smogon</a>. Nombres: <a href="https://pokeapi.co/">PokeAPI</a>. <a href="./licencias.txt">Licencias</a>.</p>
+    <p id="fecha"></p>
+  </footer>
+</body>
+</html>
