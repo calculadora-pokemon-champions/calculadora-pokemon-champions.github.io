@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Calculadora de daño para Pokémon Champions, en español. Web de fans no oficial.",
+  "description": "Calculador Pokémon Champions, en español. Web de fans no oficial.",
   "engines": { "node": ">=22.12" },
   "scripts": {
     "dev": "vite",

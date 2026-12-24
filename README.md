@@ -1,4 +1,4 @@
-# Calculadora de daño para Pokémon Champions
+# Calculador Pokémon Champions
 
 Web estática en español que calcula el daño de cada movimiento en Pokémon Champions: porcentaje de PS (mínimo y máximo) y probabilidad de KO.
 

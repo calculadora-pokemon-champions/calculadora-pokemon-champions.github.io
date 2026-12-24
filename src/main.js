@@ -252,7 +252,7 @@ function escuchar() {
     const anterior = estado;
     estado = estadoInicial();
     actualizar();
-    avisar('Calculadora reiniciada', 'Deshacer', () => { estado = anterior; actualizar(); });
+    avisar('Cálculo reiniciado', 'Deshacer', () => { estado = anterior; actualizar(); });
   });
   $('copiar').addEventListener('click', async () => {
     guardarEnlace();
