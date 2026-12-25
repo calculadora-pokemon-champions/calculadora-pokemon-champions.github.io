@@ -1,5 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {defineConfig} from 'vite';
+import {ejemplosHTML} from './scripts/ejemplos.js';
 
 // Códigos públicos de cada servicio. Vacío = no se añade nada a la web.
 const GOOGLE_SEARCH_CONSOLE = ''; // contenido de la etiqueta google-site-verification
@@ -13,7 +14,7 @@ export default defineConfig({
   plugins: [{
     name: 'direccion-publica',
     transformIndexHtml: html => ({
-      html: html.replaceAll('__SITIO__', sitio),
+      html: html.replaceAll('__SITIO__', sitio).replace('__EJEMPLOS__', ejemplosHTML),
       tags: [
         GOOGLE_SEARCH_CONSOLE && {
           tag: 'meta', injectTo: 'head',

@@ -271,7 +271,7 @@ function escuchar() {
   });
   addEventListener('hashchange', () => {
     const leido = deEnlace(location.hash.slice(1));
-    if (leido) { estado = leido; actualizar(); }
+    if (leido) { estado = leido; actualizar(); scrollTo(0, 0); }
   });
 
   $('resumen').addEventListener('click', () => {
